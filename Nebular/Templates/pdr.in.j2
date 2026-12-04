@@ -3,7 +3,7 @@
 title PDR id={{  job_id  }}
 hden {{ lognH_PDR }}
 # Thermic floor for CMB
-CMB {{ z_cmb }}
+CMB {{ z_CMB }}
 # Input SED from SSP, truncated at the Lyman limit (lambda >= 911.76 A): no ionizing photon
 table SED "{{ sed_file }}"
 # FUV normalization G0
@@ -25,7 +25,7 @@ set PAH "H,H2"
 # GEOMETRY
 sphere
 # turbulence and CR galactic rate
-turbulence 5 km/s
+turbulence 1.5 km/s
 cosmic rays background {{ log_chi_CR }}
 # STOPPING CRITERIA
 # - visual extinction
@@ -44,6 +44,8 @@ save last continuum grain "pdr_{{ job_id }}.con_grain" units angstrom no hash
 #
 # LINES
 save last line list "pdr_{{ job_id }}.lines" "pdr_lines.dat" emergent absolute column no hash
+# intrinsic 'Pump' entries of the pumped lines (zero in emergent), removed by the parser
+save last line list "pdr_{{ job_id }}.pump" "pdr_pump.dat" absolute column no hash
 #
 # DUST (density of dust)
 save last grain abundance "pdr_{{ job_id }}.dusa" no hash
