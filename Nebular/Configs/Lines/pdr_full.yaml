@@ -13,25 +13,44 @@ lines:
   - {label: 'CO', wl: '1300.05', unit: 'm', name: 'CO_2-1', group: CO}
   - {label: 'CO', wl: '866.727', unit: 'm', name: 'CO_3-2', group: CO}
   - {label: 'CO', wl: '650.074', unit: 'm', name: 'CO_4-3', group: CO}
+  - {label: 'CO', wl: '520.089', unit: 'm', name: 'CO_5-4', group: CO, verified: 'line_labels'}
+  - {label: 'CO', wl: '433.438', unit: 'm', name: 'CO_6-5', group: CO, verified: 'line_labels'}
+  - {label: 'CO', wl: '371.549', unit: 'm', name: 'CO_7-6', group: CO, verified: 'line_labels'}
   - {label: 'CO', wl: '325.137', unit: 'm', name: 'CO_8-7', group: CO}
   - {label: 'S  3', wl: '18.7078', unit: 'm', name: 'SIII_18.7', group: SIII}
   - {label: 'S  3', wl: '33.4704', unit: 'm', name: 'SIII_33.5', group: SIII}
-  - {label: 's  4', wl: '10.5076', unit: 'm', name: 'SIV_10.5', group: SIV}
   - {label: 'ne 3', wl: '15.5509', unit: 'm', name: 'NeIII_15.5', group: NeIII}
   - {label: 'ne 3', wl: '36.0036', unit: 'm', name: 'NeIII_36', group: NeIII}
   - {label: 'Fe 2', wl: '1.64355', unit: 'm', name: 'FeII_1.64', group: FeII}
+# Lya: in a PDR it comes from the cosmic rays (H0 excitation and recombination)
+  - {label: 'H  1', wl: '1215.67', unit: 'A', name: 'Lyalpha', group: HI, verified: 'line_labels'}
   - {label: 'H  1', wl: '6562.80', unit: 'A', name: 'Halpha', group: HI}
   - {label: 'H  1', wl: '4861.32', unit: 'A', name: 'Hbeta', group: HI}
   - {label: 'H  1', wl: '2.16553', unit: 'm', name: 'Brgamma', group: HI}
   - {label: 'H  1', wl: '4.05115', unit: 'm', name: 'Bralpha', group: HI}
   - {label: 'blnd', wl: '6300', unit: '', name: 'OI_6300', group: OI}
   - {label: 'n  1', wl: '5200.26', unit: '', name: 'NI_5200', group: NI}
+  - {label: 'S  1', wl: '25.2421', unit: 'm', name: 'SI_25.2', group: SI, verified: 'line_labels'}
+  - {label: 'Fe 2', wl: '25.9813', unit: 'm', name: 'FeII_26.0', group: FeII, verified: 'line_labels'}
+# H2 (database H2): pure rotational 0-0 S(0)-S(7), ro-vibrational 1-0 S(1) and 2-1 S(1). No 'H2 Pump'
+# entry exists in CLOUDY: the FUV fluorescence is the physical excitation, nothing is removed
+  - {label: 'H2', wl: '28.2111', unit: 'm', name: 'H2_S0', group: H2, verified: 'line_labels'}
+  - {label: 'H2', wl: '17.0302', unit: 'm', name: 'H2_S1', group: H2, verified: 'line_labels'}
+  - {label: 'H2', wl: '12.2753', unit: 'm', name: 'H2_S2', group: H2, verified: 'line_labels'}
+  - {label: 'H2', wl: '9.66228', unit: 'm', name: 'H2_S3', group: H2, verified: 'line_labels'}
+  - {label: 'H2', wl: '8.02285', unit: 'm', name: 'H2_S4', group: H2, verified: 'line_labels'}
+  - {label: 'H2', wl: '6.90763', unit: 'm', name: 'H2_S5', group: H2, verified: 'line_labels'}
+  - {label: 'H2', wl: '6.10690', unit: 'm', name: 'H2_S6', group: H2, verified: 'line_labels'}
+  - {label: 'H2', wl: '5.50968', unit: 'm', name: 'H2_S7', group: H2, verified: 'line_labels'}
+  - {label: 'H2', wl: '2.12125', unit: 'm', name: 'H2_1-0_S1', group: H2, verified: 'line_labels'}
+  - {label: 'H2', wl: '2.24710', unit: 'm', name: 'H2_2-1_S1', group: H2, verified: 'line_labels'}
 # the pumped part: every line of the master list below 10 um that CLOUDY transfers
 #, i.e. every line with a '<label> Pump' entry; a blend lists its components, a single line itself.
 # The pumped part is stellar light scattered in the line. Beyond 10 um the 'Pump' entry is the excitation by
 # the CMB, and can exceed the line itself: the CMB contrast is applied at runtime, never removed here.
 pump:
   FeII_1.64: [{label: 'Fe 2', wl: '1.64355', unit: 'm'}]
+  Lyalpha:   [{label: 'H  1', wl: '1215.67', unit: 'A'}]
   Halpha:    [{label: 'H  1', wl: '6562.80', unit: 'A'}]
   Hbeta:     [{label: 'H  1', wl: '4861.32', unit: 'A'}]
   Brgamma:   [{label: 'H  1', wl: '2.16553', unit: 'm'}]
