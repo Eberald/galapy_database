@@ -8,7 +8,7 @@ ssp_library: parsec22.NT                              # SSP
 sed_lambda_cut_A: 1.0e6                               # A, cut in red part
 
 lhs:
-  n_samples: 20000                                    # n_samples points -> x48 nodes SSP [20160000]
+  n_samples: 20000                                    # n_samples points -> x48 nodes SSP [960000]
   seed: 42                                            # seed reproducibility
   optimization: random-cd                             # scipy.stats.qmc.LatinHypercube optimization
 
@@ -17,7 +17,7 @@ axes:
   - {name: lognH_PDR,     min: 1.0,  max: 5.0, prior: uniform}
   - {name: logG0,         min: 0.0,  max:  5.0, prior: uniform}
   - {name: log_zeta_O,    min: -2.3, max:  0.5, prior: uniform}        # same as HII: anchored at runtime
-  - {name: A_V_PDR,       min: 1.0,  max: 30.0, prior: log-uniform}
+  - {name: log_NH_PDR,    min: 20.5, max: 23.5, prior: uniform}        # log10 N_H [cm-2]: 'stop column density'
   - {name: log_chi_CR,    min: -1.0, max: 3.0, prior: uniform}
   - {name: xi_d,          min: 0.001,  max: 0.5, prior: uniform}
   - {name: z_CMB,         min: 0.0,  max:  12.0, prior: uniform}
