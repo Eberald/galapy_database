@@ -22,16 +22,21 @@ grains ISM {{ grain_scale }} linear
 # pah_scale = PAH_SCALE_MW x grain_scale: 'grains PAH 10' + 'set PAH "H,H2"' = Galactic PAH/H
 grains PAH {{ pah_scale }} linear
 set PAH "H,H2"
-# GEOMETRY
-sphere
+# large H2 model (Shaw+05): H2 lines, H2 heating and cooling
+database H2
+# GEOMETRY: open slab, the CLOUDY default. The covering factor
+# f_cov is applied by the combiner; the emission towards the star is in the reflected columns
 # turbulence and CR galactic rate
 turbulence 1.5 km/s
 cosmic rays background {{ log_chi_CR }}
 # STOPPING CRITERIA
-# - visual extinction
-# - temperature floot
-stop AV {{ A_V_PDR }}
-stop temperature 10 linear
+# - hydrogen column density: the whole PDR+Molecular core
+# - no temperature stop: below 3 K the rest of the slab is computed at 3 K (CLOUDY aborts below 2.8 K)
+# - zone limit extended for huge clouds
+stop column density {{ log_NH_PDR }}
+stop temperature off
+set temperature floor 3 linear
+set nend 3000
 # no continuum pumping of the H I Lyman lines: photospheric Lyman absorption already in the stellar SED
 database H-like Lyman pumping off
 iterate to convergence
@@ -41,6 +46,8 @@ iterate to convergence
 save last continuum "pdr_{{ job_id }}.con" units angstrom no hash
 # scomposition grains emission (diagnostic)
 save last continuum grain "pdr_{{ job_id }}.con_grain" units angstrom no hash
+# reflected continuum (open geometry only): column 5 is the albedo, starlight scattered back over incident
+save last continuum reflected "pdr_{{ job_id }}.con_refl" units angstrom no hash
 #
 # LINES
 save last line list "pdr_{{ job_id }}.lines" "pdr_lines.dat" emergent absolute column no hash
@@ -56,3 +63,6 @@ save last grain temperature "pdr_{{ job_id }}.grain_temp" no hash
 save last PDR "pdr_{{ job_id }}.pdr" no hash
 save last heating "pdr_{{ job_id }}.heat" no hash
 save last cooling "pdr_{{ job_id }}.cool" no hash
+# cosmic-ray ionisation (H0, H2) and Lya excitation rates per zone: the energy deposit by CR
+# besides the heating, in the energy budget of the slab
+save last secondaries "pdr_{{ job_id }}.sec" no hash
