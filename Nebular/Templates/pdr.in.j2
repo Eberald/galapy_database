@@ -48,6 +48,8 @@ save last continuum "pdr_{{ job_id }}.con" units angstrom no hash
 save last continuum grain "pdr_{{ job_id }}.con_grain" units angstrom no hash
 # reflected continuum (open geometry only): column 5 is the albedo, starlight scattered back over incident
 save last continuum reflected "pdr_{{ job_id }}.con_refl" units angstrom no hash
+# continuum optical depth to the illuminated face (absorption + scattering, no lines)
+save last optical depth "pdr_{{ job_id }}.tau" units angstrom no hash
 #
 # LINES
 save last line list "pdr_{{ job_id }}.lines" "pdr_lines.dat" emergent absolute column no hash
